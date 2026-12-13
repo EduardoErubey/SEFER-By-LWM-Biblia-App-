@@ -1,15 +1,27 @@
 /* SEFER data — sefer-version.js (extraído de index.html, sin cambios de lógica) */
 /* SEFER version control (local entre Grok y usuario) */
-const SEFER_VERSION = "2.5.36-stable";
-const SEFER_VERSION_NAME = "Búsqueda multi: mismo libro en varios pasajes";
+const SEFER_VERSION = "2.5.37-stable";
+const SEFER_VERSION_NAME = "Plan 1 año: carga correcta al abrir";
 
 
 const SEFER_VERSION_HISTORY = [
   {
+    id: "2.5.37-stable",
+    name: "Plan 1 año: carga correcta al abrir",
+    date: "2026-12-13",
+    current: true,
+    changes: [
+      "El plan ya no se construye antes de cargar la Biblia (evitaba solo «Salmos 1»)",
+      "Al abrir el modal se reconstruye el plan con los capítulos reales",
+      "Ya no hace falta cambiar a Inverso y volver a Canónico"
+    ]
+  },
+
+  {
     id: "2.5.36-stable",
     name: "Búsqueda multi: mismo libro en varios pasajes",
     date: "2026-12-13",
-    current: true,
+    current: false,
     changes: [
       "El buscador con | o / permite repetir el mismo libro (ej. Jeremías 29 y Jeremías 33)",
       "Máximo sigue siendo 3 pasajes; no se pueden mezclar | y /",

@@ -20,9 +20,18 @@ const CHRONO_BOOKS = [
   'Apocalipsis'
 ];
 
+function seferBibleData(){
+  try{
+    if(typeof BIBLE !== 'undefined' && BIBLE && Object.keys(BIBLE).length) return BIBLE;
+  }catch(e){}
+  if(window.BIBLE && Object.keys(window.BIBLE).length) return window.BIBLE;
+  if(window.BIBLE_DATA && Object.keys(window.BIBLE_DATA).length) return window.BIBLE_DATA;
+  return {};
+}
 function chaptersOfBook(book){
-  if(!BIBLE[book]) return [];
-  return Object.keys(BIBLE[book]).map(Number).sort((a,b)=>a-b);
+  const data = seferBibleData();
+  if(!data[book]) return [];
+  return Object.keys(data[book]).map(Number).sort((a,b)=>a-b);
 }
 function queueFromBooks(books){
   const q = [];
@@ -69,14 +78,50 @@ function buildPlanByOrder(order){
     return distributeQueue(queueFromBooks(NT_BOOKS_CANON.concat(AT_BOOKS_CANON)), days);
   }
   // chrono
-  const chrono = CHRONO_BOOKS.filter(b=>BIBLE[b]);
+  const chrono = CHRONO_BOOKS.filter(b=>seferBibleData()[b]);
   const fallback = AT_BOOKS_CANON.concat(NT_BOOKS_CANON);
   return distributeQueue(queueFromBooks(chrono.length ? chrono : fallback), days);
 }
 
 let planOrder = store.get('bp_plan_order', 'canonical'); // canonical | inverse | parallel | chrono
-if(['canonical','inverse','parallel','chrono'].indexOf(planOrder) === -1) planOrder = 'canonical'; // valor corrupto/desconocido → default
-let PLAN_ANUAL = buildPlanByOrder(planOrder);
+if(['canonical','inverse','parallel','chrono'].indexOf(planOrder) === -1) planOrder = 'canonical';
+/* No construir el plan aquí: BIBLE se carga async; si se construye vacío,
+   todos los días caen en fallback "Salmos 1" hasta cambiar el orden. */
+let PLAN_ANUAL = {};
+let _planBuiltWithBooks = 0;
+
+function ensurePlanBuilt(force){
+  const data = seferBibleData();
+  const n = Object.keys(data).length;
+  if(!n) return false;
+  if(!force && _planBuiltWithBooks === n && PLAN_ANUAL && PLAN_ANUAL[1] && PLAN_ANUAL[1].length){
+    /* ya construido con esta Biblia */
+    const sample = PLAN_ANUAL[1];
+    if(!(sample.length === 1 && sample[0] === 'Salmos 1')) return true;
+  }
+  try{
+    PLAN_ANUAL = buildPlanByOrder(planOrder);
+    _planBuiltWithBooks = n;
+    return true;
+  }catch(e){
+    console.warn('[SIFRIÁ] plan rebuild', e);
+    return false;
+  }
+}
+window.ensurePlanBuilt = ensurePlanBuilt;
+
+/* Reconstruir cuando la Biblia termine de cargar */
+(function wirePlanAfterBible(){
+  function go(){ try{ ensurePlanBuilt(true); }catch(e){} }
+  if(window.__SEFER_BIBLE_READY && typeof window.__SEFER_BIBLE_READY.then === 'function'){
+    window.__SEFER_BIBLE_READY.then(go).catch(go);
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(go, 0); });
+  } else {
+    setTimeout(go, 0);
+  }
+})();
 
 let planViewDay = null;
 /* SEFER FIX 2.5.16: la selección automática y predeterminada del Plan de
@@ -111,6 +156,7 @@ function obtenerDiaPlan(date){
   return obtenerDiaDelAno(hoy);
 }
 function setPlanMode(mode){
+  ensurePlanBuilt();
   planMode = mode;
   store.set('bp_plan_mode', mode);
   if(mode === 'today' && !planStartDate){
@@ -197,6 +243,7 @@ function cargarPlanLectura(dia){
 function openPlanModal(){
   const m = document.getElementById('modal-plan-lectura');
   if(!m) return;
+  ensurePlanBuilt(true);
   m.style.display = 'flex';
   cargarPlanLectura(planViewDay || obtenerDiaPlan());
 }
