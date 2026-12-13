@@ -67,7 +67,7 @@ function openSeferHelp(){
     • <em>Juan 3:16</em><br>
     • <em>Génesis 1:1-3,5-6</em><br>
     • Dos o tres pasajes: <em>Juan 3:16 | Romanos 8:28</em> (también con /)<br>
-    Máximo <strong>3 libros</strong>.<br>
+    Máximo <strong>3 pasajes</strong> (pueden repetir el mismo libro).<br>
     Usa <strong>|</strong> o <strong>/</strong> (no los combines en la misma búsqueda).<br>
     <strong>Tab</strong> completa el nombre del libro.<br><br>
     <strong>Spotlight</strong><br>

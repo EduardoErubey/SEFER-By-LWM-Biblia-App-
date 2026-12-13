@@ -508,7 +508,7 @@ refSearch.addEventListener('keydown', (e)=>{
     }
     refSuggest.classList.remove('open');
     const rawVal = refSearch.value.trim();
-    // 2–3 libros con | o / → proyección apilada
+    // 2–3 pasajes con | o / → proyección apilada (mismo libro permitido)
     if(/[|\/]/.test(rawVal)){
       const multi = parseMultiBookQuery(rawVal);
       if(multi && multi.length >= 2){
@@ -516,7 +516,7 @@ refSearch.addEventListener('keydown', (e)=>{
         refSearch.blur();
         return;
       }
-      alert('Hasta 3 libros distintos.\nUsa solo | o solo / (no los combines).\nEjemplos:\nJuan 3:16 | Romanos 8:28\nJuan 3:16 / Salmos 23:1 / Filipenses 4:13');
+      alert('Hasta 3 pasajes (pueden ser del mismo libro).\nUsa solo | o solo / (no los combines).\nEjemplos:\nJuan 3:16 | Romanos 8:28\nJeremías 29:12-13 | Jeremías 33:3 | Mateo 26:41');
       return;
     }
     const parsed = parseRefQuery(rawVal);
@@ -529,7 +529,7 @@ refSearch.addEventListener('keydown', (e)=>{
   }
 });
 
-/** Parsea hasta 3 pasajes separados por | o /. Libros distintos. */
+/** Parsea hasta 3 pasajes separados por | o /. Mismo libro permitido en distintos segmentos. */
 function parseMultiBookQuery(raw){
   const rawS = String(raw||'');
   const hasPipe = rawS.indexOf('|') >= 0;
@@ -539,12 +539,9 @@ function parseMultiBookQuery(raw){
   const parts = rawS.split(hasPipe ? '|' : '/').map(function(s){ return s.trim(); }).filter(Boolean);
   if(parts.length < 2 || parts.length > 3) return null;
   const out = [];
-  const seen = {};
   for(let i = 0; i < parts.length; i++){
     const p = parseRefQuery(parts[i]);
     if(!p || !p.book || !BIBLE[p.book]) return null;
-    if(seen[p.book]) return null;
-    seen[p.book] = true;
     const chap = String(p.chap || '1');
     if(!BIBLE[p.book][chap]) return null;
     let verses = p.verses;
