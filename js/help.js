@@ -46,7 +46,13 @@ function openSeferHelp(){
     • <strong>Cabecera principal</strong> — SIFRIÁ + firma + acciones<br>
     • <strong>Lotes de temas</strong> — ＋/− y los cinco temas del lote<br>
     • <strong>Aleatorio</strong> — dado (versículo al azar)<br>
-    • <strong>Buscador de versículos</strong> — referencias (ej. Juan 3:16)<br>
+    • <strong>Buscador de versículos</strong> — referencias (ej. Juan 3:16)
+    <br><strong>📢 Recitación</strong> (3 versículos semanales, hermanos)<br>
+    Orden al proyectar: <em>semana anterior → esta → próxima</em>.<br>
+    • <code>//Juan 3:16//</code> — agrega como próxima (rota la cola)<br>
+    • <code>//Juan 3:16</code> + Enter — agrega y proyecta los 3<br>
+    • Panel Recitación: ver cola, agregar versículo actual, proyectar<br>
+<br>
     • <strong>Biblia</strong> — lista de libros y capítulos<br>
     • <strong>Reproductor</strong> — YouTube bajo la Biblia (si hay enlace)<br>
     • <strong>Toolkit</strong> — barra superior de herramientas<br>

@@ -1,15 +1,28 @@
 /* SEFER data — sefer-version.js (extraído de index.html, sin cambios de lógica) */
 /* SEFER version control (local entre Grok y usuario) */
-const SEFER_VERSION = "2.5.37-stable";
-const SEFER_VERSION_NAME = "Plan 1 año: carga correcta al abrir";
+const SEFER_VERSION = "2.5.38-stable";
+const SEFER_VERSION_NAME = "Recitación semanal (3 versículos)";
 
 
 const SEFER_VERSION_HISTORY = [
   {
+    id: "2.5.38-stable",
+    name: "Recitación semanal (3 versículos)",
+    date: "2026-12-20",
+    current: true,
+    changes: [
+      "Nueva función Recitación: cola de 3 versículos (anterior · esta · próxima)",
+      "Al agregar, rota: nuevo→próxima, próxima→esta, esta→anterior",
+      "//Juan 3:16// agrega · //Juan 3:16 + Enter agrega y proyecta en orden antiguo→nuevo",
+      "Panel 📢 Recitación en la toolkit (no altera búsqueda normal ni proyección |)"
+    ]
+  },
+
+  {
     id: "2.5.37-stable",
     name: "Plan 1 año: carga correcta al abrir",
     date: "2026-12-13",
-    current: true,
+    current: false,
     changes: [
       "El plan ya no se construye antes de cargar la Biblia (evitaba solo «Salmos 1»)",
       "Al abrir el modal se reconstruye el plan con los capítulos reales",

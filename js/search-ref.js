@@ -508,6 +508,17 @@ refSearch.addEventListener('keydown', (e)=>{
     }
     refSuggest.classList.remove('open');
     const rawVal = refSearch.value.trim();
+    // Recitación: //ref// agrega · //ref + Enter agrega y proyecta
+    if(rawVal.indexOf('//') === 0){
+      if(window.seferRecitacion && typeof window.seferRecitacion.handleSearch === 'function'){
+        if(window.seferRecitacion.handleSearch(rawVal)){
+          refSearch.value = '';
+          try{ refSearch.dispatchEvent(new Event('input', {bubbles:true})); }catch(err){}
+          refSearch.blur();
+          return;
+        }
+      }
+    }
     // 2–3 pasajes con | o / → proyección apilada (mismo libro permitido)
     if(/[|\/]/.test(rawVal)){
       const multi = parseMultiBookQuery(rawVal);

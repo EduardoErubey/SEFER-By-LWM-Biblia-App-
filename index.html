@@ -107,6 +107,7 @@
           </div>
           <button class="btn has-tip" id="easy-btn" data-action="highlight" data-tooltip="Destacar nombres, lugares y palabras de Jesús">✨ Destacar</button>
           <button class="btn has-tip" id="plan-btn" data-tooltip="Plan de lectura de la Biblia en un año">📅 Plan 1 año</button>
+          <button class="btn has-tip" id="recitacion-btn" data-tooltip="Recitación semanal (3 versículos)">📢 Recitación</button>
         </span>
         <span class="tb-group" id="tb-group-study">
           <button class="btn has-tip" id="meanings-btn" data-tooltip="Ver significados guardados">📚 Significados</button>
@@ -217,6 +218,28 @@
     </div>
   </div>
 </div>
+
+
+<div id="modal-recitacion" style="display:none;position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;padding:20px;">
+  <div class="im-card" style="position:relative;width:min(420px,94vw);max-height:85vh;overflow:auto;padding:18px 18px 14px;border-radius:14px;background:var(--card-bg,var(--parchment));color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.25);">
+    <button type="button" id="cerrar-recitacion" style="position:absolute;top:10px;right:12px;border:none;background:transparent;font-size:18px;cursor:pointer;color:var(--ink-soft);">✕</button>
+    <h2 style="margin:0 0 6px;font-size:17px;color:var(--rubric);">📢 Recitación</h2>
+    <p style="margin:0 0 12px;font-size:12px;color:var(--ink-soft);line-height:1.4;">Siempre 3 versículos. Orden: <strong>anterior → esta → próxima</strong>. Cada semana agregás solo el de próxima; la cola rota sola.</p>
+    <div id="recitacion-slots" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+    <p style="margin:0 0 10px;font-size:11px;color:var(--ink-soft);line-height:1.45;"><code>//Juan 3:16//</code> agrega &nbsp;·&nbsp; <code>//Juan 3:16</code> + Enter agrega y proyecta</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn" id="recitacion-add-current">+ Versículo actual</button>
+      <button type="button" class="btn primary" id="recitacion-project">Proyectar recitación</button>
+    </div>
+  </div>
+</div>
+<style>
+  #recitacion-slots .rec-slot{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--parchment-2,rgba(0,0,0,.04));}
+  #recitacion-slots .rec-slot.filled{border-color:var(--rubric);background:color-mix(in srgb, var(--rubric) 12%, transparent);}
+  #recitacion-slots .rec-role{font-size:11px;font-weight:600;color:var(--ink-soft);}
+  #recitacion-slots .rec-ref{font-size:14px;font-weight:600;color:var(--ink);}
+  #recitacion-slots .rec-slot.empty .rec-ref{font-weight:400;opacity:.55;}
+</style>
 
 <div id="modal-plan-lectura" style="display:none;position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;padding:20px;">
   <div class="im-card" style="max-width:483px;width:92%;height:min(480px,70vh);max-height:70vh;display:flex;flex-direction:column;overflow:hidden;background:var(--card-bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;position:relative;box-sizing:border-box;">
@@ -413,6 +436,7 @@
   <script src="./js/reader.js"></script>
   <script src="./js/selection.js"></script>
   <script src="./js/search-ref.js"></script>
+  <script src="./js/recitacion.js"></script>
   <script src="./js/search-word.js"></script>
   <script src="./js/notes-favs.js"></script>
   <script src="./js/meanings.js"></script>
